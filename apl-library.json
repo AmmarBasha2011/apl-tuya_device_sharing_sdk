@@ -1,0 +1,20 @@
+{
+  "name": "tuya_device_sharing_sdk",
+  "package": "tuya-device-sharing-sdk",
+  "version": "1.0.0",
+  "title": "مكتبة tuya_device_sharing_sdk — مكتبة tuya_sharing للغة APL للغة APL",
+  "description": "مكتبة tuya_sharing للغة APL. كلمات عربية للغة APL تلف حزمة tuya_sharing.",
+  "entry": "tuya_device_sharing_sdk_funcs.py",
+  "license": "PSF-2.0",
+  "python": ">=3.9",
+  "requires": [
+    "tuya-device-sharing-sdk"
+  ],
+  "libraries": [],
+  "keywords": [
+    "apl",
+    "arabic",
+    "tuya_device_sharing_sdk"
+  ],
+  "homepage": "https://github.com/AmmarBasha2011/apl-tuya_device_sharing_sdk"
+}

@@ -1,0 +1,265 @@
+"""مولّد تلقائياً — مكتبة tuya_device_sharing_sdk لـ APL.
+
+مكتبة tuya_sharing للغة APL.
+
+كل الأسماء وُلّدت آلياً من معرّفات الحزمة الحقيقية tuya_sharing، وتُرجم كل اسم إلى مسار
+Python كامل. كل عنصر يشير إلى كائن Python حقيقي في الحزمة.
+"""
+
+import re
+
+TUYA_DEVICE_SHARING_SDK_FUNCS = {
+    "تويا_شارينج_ديفيك_ديفيك_ريبوسيتوري": "tuya_sharing.device.DeviceRepository",
+    "تويا_شارينج_ديفيك_ديفيك_ريبوسيتوري_حدّث_ديفيك_ريبورت_نوع": "tuya_sharing.device.DeviceRepository.update_device_report_type",
+    "تويا_شارينج_ديفيك_ديفيك_ريبوسيتوري_حدّث_ديفيك_سبيسيفيكاتيون": "tuya_sharing.device.DeviceRepository.update_device_specification",
+    "تويا_شارينج_ديفيك_ديفيك_ريبوسيتوري_حدّث_ديفيك_ستراتيجي_معلومات": "tuya_sharing.device.DeviceRepository.update_device_strategy_info",
+    "تويا_شارينج_ديفيك_ديفيك_ريبوسيتوري_سيند_كوماندس": "tuya_sharing.device.DeviceRepository.send_commands",
+    "تويا_شارينج_ديفيك_ديفيك_ريبوسيتوري_كويري_ديفيسيس_حسب_هوم": "tuya_sharing.device.DeviceRepository.query_devices_by_home",
+    "تويا_شارينج_ديفيك_ديفيك_ريبوسيتوري_كويري_ديفيسيس_حسب_يدس": "tuya_sharing.device.DeviceRepository.query_devices_by_ids",
+    "تويا_شارينج_ديفيك_ديفيك_ستاتوس_مدى": "tuya_sharing.device.DeviceStatusRange",
+    "تويا_شارينج_ديفيك_ديفيك_فونكتيون": "tuya_sharing.device.DeviceFunction",
+    "تويا_شارينج_ديفيك_صفّي": "tuya_sharing.device.Filter",
+    "تويا_شارينج_ديفيك_صفّي_استدعاء": "tuya_sharing.device.Filter.call",
+    "تويا_شارينج_ديفيك_صفّي_كلين_منتهي_مفاتيح": "tuya_sharing.device.Filter.clean_expired_keys",
+    "تويا_شارينج_ديفيك_كوستومير_ديفيك": "tuya_sharing.device.CustomerDevice",
+    "تويا_شارينج_ستراتيجي_ريبو_افتراضي_كونفيرت": "tuya_sharing.strategy_repo.default.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_افتراضي_كونفيرت_قيمة": "tuya_sharing.strategy_repo.default.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_الارم_DBV_1_الارم_ضبط_يليكتريك_ينوم": "tuya_sharing.strategy_repo.db_v1_alarm.DBV1AlarmSetElectricEnum",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_الارم_DBV_1_الارم_ضبط_يليكتريك_ينوم_جلب_حسب_يد": "tuya_sharing.strategy_repo.db_v1_alarm.DBV1AlarmSetElectricEnum.getById",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_الارم_ديكود": "tuya_sharing.strategy_repo.db_v1_alarm.decode",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_الارم_ديكود_4_هيكس_نص": "tuya_sharing.strategy_repo.db_v1_alarm.decode4HexStr",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_الارم_كونفيرت": "tuya_sharing.strategy_repo.db_v1_alarm.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_الارم_كونفيرت_قيمة": "tuya_sharing.strategy_repo.db_v1_alarm.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_الارم_متوسط_نص": "tuya_sharing.strategy_repo.db_v1_alarm.averageStr",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_الارم_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.db_v1_alarm.hex2Decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بارامس_DBV_1_سيركويت_بارامس_VO": "tuya_sharing.strategy_repo.db_v1_params.DBV1CircuitParamsVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بارامس_ديكود": "tuya_sharing.strategy_repo.db_v1_params.decode",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بارامس_ديكود_4_هيكس_نص": "tuya_sharing.strategy_repo.db_v1_params.decode4hex_str",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بارامس_كونفيرت": "tuya_sharing.strategy_repo.db_v1_params.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بارامس_كونفيرت_قيمة": "tuya_sharing.strategy_repo.db_v1_params.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بارامس_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.db_v1_params.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بيانات_DBV_1_بوير_اند_وقت_VO": "tuya_sharing.strategy_repo.db_v1_data.DBV1PowerAndTimeVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بيانات_ديكود": "tuya_sharing.strategy_repo.db_v1_data.decode",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بيانات_كونفيرت": "tuya_sharing.strategy_repo.db_v1_data.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بيانات_كونفيرت_قيمة": "tuya_sharing.strategy_repo.db_v1_data.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بيانات_متوسط_نص": "tuya_sharing.strategy_repo.db_v1_data.average_str",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_بيانات_هيكس_2_ديك": "tuya_sharing.strategy_repo.db_v1_data.hex2dec",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_تاريف_DBV_1_تاريف_بيريود_BO": "tuya_sharing.strategy_repo.db_v1_tariff.DBV1TariffPeriodBO",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_تاريف_تيمير_VO": "tuya_sharing.strategy_repo.db_v1_tariff.TimerVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_تاريف_ديكود": "tuya_sharing.strategy_repo.db_v1_tariff.decode",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_تاريف_كونفيرت": "tuya_sharing.strategy_repo.db_v1_tariff.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_تاريف_كونفيرت_قيمة": "tuya_sharing.strategy_repo.db_v1_tariff.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_تاريف_متوسط_نص": "tuya_sharing.strategy_repo.db_v1_tariff.average_str",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_تاريف_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.db_v1_tariff.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_ديلي_DBV_1_ديلي_يليكتريك_بيانات_VO": "tuya_sharing.strategy_repo.db_v1_daily.DBV1DailyElectricDataVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_ديلي_DBV_1_ديلي_يليكتريك_بيانات_VO_إلى_جسون": "tuya_sharing.strategy_repo.db_v1_daily.DBV1DailyElectricDataVO.to_json",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_ديلي_ديكود": "tuya_sharing.strategy_repo.db_v1_daily.decode",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_ديلي_ديكود_4_إلى_هيكس_نص": "tuya_sharing.strategy_repo.db_v1_daily.decode4_to_hex_str",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_ديلي_كونفيرت": "tuya_sharing.strategy_repo.db_v1_daily.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_ديلي_كونفيرت_قيمة": "tuya_sharing.strategy_repo.db_v1_daily.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_ديلي_هيكس_إلى_ديسيمال": "tuya_sharing.strategy_repo.db_v1_daily.hex_to_decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_شهر_DBV_1_شهر_يليكتريك_بيانات_VO": "tuya_sharing.strategy_repo.db_v1_month.DBV1MonthElectricDataVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_شهر_ديكود": "tuya_sharing.strategy_repo.db_v1_month.decode",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_شهر_ديكود_4_هيكس_نص": "tuya_sharing.strategy_repo.db_v1_month.decode4hex_str",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_شهر_كونفيرت": "tuya_sharing.strategy_repo.db_v1_month.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_شهر_كونفيرت_قيمة": "tuya_sharing.strategy_repo.db_v1_month.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_شهر_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.db_v1_month.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_فروزين_DBV_1_فروزين_وقت_VO": "tuya_sharing.strategy_repo.db_v1_frozen.DBV1FrozenTimeVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_فروزين_ديكود": "tuya_sharing.strategy_repo.db_v1_frozen.decode",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_فروزين_ديكود_4_هيكس_نص": "tuya_sharing.strategy_repo.db_v1_frozen.decode4hex_str",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_فروزين_كونفيرت": "tuya_sharing.strategy_repo.db_v1_frozen.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_فروزين_كونفيرت_قيمة": "tuya_sharing.strategy_repo.db_v1_frozen.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دب_ف_1_فروزين_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.db_v1_frozen.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_سين_الج_DJV_1_سين_VO": "tuya_sharing.strategy_repo.dj_v1_scene_alg.DJV1SceneVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_سين_الج_DJ_هسف_VO": "tuya_sharing.strategy_repo.dj_v1_scene_alg.DJHsvVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_سين_الج_رجب_2_هسف_ستاندارد": "tuya_sharing.strategy_repo.dj_v1_scene_alg.rgb2hsv_standard",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_سين_الج_سكال_راوند": "tuya_sharing.strategy_repo.dj_v1_scene_alg.scale_round",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_سين_الج_قسّم_نص_حسب_ويدث": "tuya_sharing.strategy_repo.dj_v1_scene_alg.split_str_by_width",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_سين_الج_كونفيرت": "tuya_sharing.strategy_repo.dj_v1_scene_alg.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_سين_الج_كونفيرت_قيمة": "tuya_sharing.strategy_repo.dj_v1_scene_alg.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_سين_الج_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.dj_v1_scene_alg.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_هسف_الج_DJ_هسف_VO": "tuya_sharing.strategy_repo.dj_v1_hsv_alg.DJHsvVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_هسف_الج_HSV_كولور_VO": "tuya_sharing.strategy_repo.dj_v1_hsv_alg.HSVColorVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_هسف_الج_أضف_زيرو": "tuya_sharing.strategy_repo.dj_v1_hsv_alg.add_zero",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_هسف_الج_جلب_هسف_فروم_كولور_دب_قيمة": "tuya_sharing.strategy_repo.dj_v1_hsv_alg.get_hsv_from_color_dp_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_هسف_الج_رجب_2_هسف_ستاندارد": "tuya_sharing.strategy_repo.dj_v1_hsv_alg.rgb2hsv_standard",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_هسف_الج_سكال_راوند": "tuya_sharing.strategy_repo.dj_v1_hsv_alg.scale_round",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_هسف_الج_كونفيرت": "tuya_sharing.strategy_repo.dj_v1_hsv_alg.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_هسف_الج_كونفيرت_قيمة": "tuya_sharing.strategy_repo.dj_v1_hsv_alg.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_1_هسف_الج_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.dj_v1_hsv_alg.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_سين_الج_DJV_2_سين_بيانات_VO": "tuya_sharing.strategy_repo.dj_v2_scene_alg.DJV2SceneDataVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_سين_الج_DJV_2_سين_ونيت_VO": "tuya_sharing.strategy_repo.dj_v2_scene_alg.DJV2SceneUnitVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_سين_الج_كونفيرت": "tuya_sharing.strategy_repo.dj_v2_scene_alg.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_سين_الج_كونفيرت_قيمة": "tuya_sharing.strategy_repo.dj_v2_scene_alg.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_سين_الج_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.dj_v2_scene_alg.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_كولور_الج_DJV_2_كولاور_بيانات_VO": "tuya_sharing.strategy_repo.dj_v2_color_alg.DJV2ColourDataVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_كولور_الج_كونفيرت": "tuya_sharing.strategy_repo.dj_v2_color_alg.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_كولور_الج_كونفيرت_قيمة": "tuya_sharing.strategy_repo.dj_v2_color_alg.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_كولور_الج_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.dj_v2_color_alg.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_كونتر_الج_DJV_2_كونترول_بيانات_VO": "tuya_sharing.strategy_repo.dj_v2_contr_alg.DJV2ControlDataVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_كونتر_الج_كونفيرت": "tuya_sharing.strategy_repo.dj_v2_contr_alg.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_كونتر_الج_كونفيرت_قيمة": "tuya_sharing.strategy_repo.dj_v2_contr_alg.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_كونتر_الج_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.dj_v2_contr_alg.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_موسيك_الج_DJV_2_موسيك_بيانات_VO": "tuya_sharing.strategy_repo.dj_v2_music_alg.DJV2MusicDataVO",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_موسيك_الج_كونفيرت": "tuya_sharing.strategy_repo.dj_v2_music_alg.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_موسيك_الج_كونفيرت_قيمة": "tuya_sharing.strategy_repo.dj_v2_music_alg.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_دج_ف_2_موسيك_الج_هيكس_2_ديسيمال": "tuya_sharing.strategy_repo.dj_v2_music_alg.hex2decimal",
+    "تويا_شارينج_ستراتيجي_ريبو_سد_كلين_ريكورد_ريكوريد_اند_كلين_وقت_ويث_اري_ريسولف": "tuya_sharing.strategy_repo.sd_clean_record.recored_and_clean_time_with_area_resolve",
+    "تويا_شارينج_ستراتيجي_ريبو_سد_كلين_ريكورد_كل_بروبيرتي_ريسولف": "tuya_sharing.strategy_repo.sd_clean_record.all_property_resolve",
+    "تويا_شارينج_ستراتيجي_ريبو_سد_كلين_ريكورد_كلين_وقت_اند_اري_ريسولف": "tuya_sharing.strategy_repo.sd_clean_record.clean_time_and_area_resolve",
+    "تويا_شارينج_ستراتيجي_ريبو_سد_كلين_ريكورد_كلين_وقت_اند_اري_ويث_طبّق_ريسولف": "tuya_sharing.strategy_repo.sd_clean_record.clean_time_and_area_with_map_resolve",
+    "تويا_شارينج_ستراتيجي_ريبو_سد_كلين_ريكورد_كونفيرت": "tuya_sharing.strategy_repo.sd_clean_record.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_سد_كلين_ريكورد_كونفيرت_قيمة": "tuya_sharing.strategy_repo.sd_clean_record.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_فويك_اتم_كولور_DJ_هسف_VO": "tuya_sharing.strategy_repo.voice_atm_color.DJHsvVO",
+    "تويا_شارينج_ستراتيجي_ريبو_فويك_اتم_كولور_HSV_كولور_VO": "tuya_sharing.strategy_repo.voice_atm_color.HSVColorVO",
+    "تويا_شارينج_ستراتيجي_ريبو_فويك_اتم_كولور_أضف_زيرو": "tuya_sharing.strategy_repo.voice_atm_color.add_zero",
+    "تويا_شارينج_ستراتيجي_ريبو_فويك_اتم_كولور_جلب_هسف_فروم_كولور_دب_قيمة": "tuya_sharing.strategy_repo.voice_atm_color.get_hsv_from_color_dp_value",
+    "تويا_شارينج_ستراتيجي_ريبو_فويك_اتم_كولور_رجب_2_هسف_ستاندارد": "tuya_sharing.strategy_repo.voice_atm_color.rgb2hsv_standard",
+    "تويا_شارينج_ستراتيجي_ريبو_فويك_اتم_كولور_كونفيرت": "tuya_sharing.strategy_repo.voice_atm_color.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_فويك_اتم_كولور_كونفيرت_قيمة": "tuya_sharing.strategy_repo.voice_atm_color.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_1_الج_صحيح_2_أسبوع_ار_2": "tuya_sharing.strategy_repo.cz_timer1_alg.int2weekArr2",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_1_الج_صحيح_ار_2_نص": "tuya_sharing.strategy_repo.cz_timer1_alg.intArr2Str",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_1_الج_كونفيرت": "tuya_sharing.strategy_repo.cz_timer1_alg.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_1_الج_كونفيرت_قيمة": "tuya_sharing.strategy_repo.cz_timer1_alg.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_1_الج_نوم_ديكود_إلى_صحيح_قائمة": "tuya_sharing.strategy_repo.cz_timer1_alg.numDecodeToIntList",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_1_الج_ينتيجير_2_منطقي": "tuya_sharing.strategy_repo.cz_timer1_alg.integer2bool",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_2_الج_صحيح_2_أسبوع_ار_2": "tuya_sharing.strategy_repo.cz_timer2_alg.int2weekArr2",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_2_الج_صحيح_ار_2_نص": "tuya_sharing.strategy_repo.cz_timer2_alg.intArr2Str",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_2_الج_كونفيرت": "tuya_sharing.strategy_repo.cz_timer2_alg.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_2_الج_كونفيرت_قيمة": "tuya_sharing.strategy_repo.cz_timer2_alg.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_2_الج_نوم_ديكود_إلى_صحيح_قائمة": "tuya_sharing.strategy_repo.cz_timer2_alg.numDecodeToIntList",
+    "تويا_شارينج_ستراتيجي_ريبو_كز_تيمير_2_الج_ينتيجير_2_منطقي": "tuya_sharing.strategy_repo.cz_timer2_alg.integer2bool",
+    "تويا_شارينج_ستراتيجي_ريبو_مس_دب_سين_الج_بو_2": "tuya_sharing.strategy_repo.ms_dp_syn_alg.pow2",
+    "تويا_شارينج_ستراتيجي_ريبو_مس_دب_سين_الج_كونفيرت": "tuya_sharing.strategy_repo.ms_dp_syn_alg.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_مس_دب_سين_الج_كونفيرت_قيمة": "tuya_sharing.strategy_repo.ms_dp_syn_alg.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_مس_دب_سين_الج_هل_صحيح": "tuya_sharing.strategy_repo.ms_dp_syn_alg.is_true",
+    "تويا_شارينج_ستراتيجي_ريبو_هب_جسق_ليغتف_1_كونفيرت": "tuya_sharing.strategy_repo.hb_jsq_lightv1.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_هب_دجف_1_كولور_كولور_نص_إلى_هسف_VO_جسون": "tuya_sharing.strategy_repo.hb_djv1_color.colorStrToHsvVOJson",
+    "تويا_شارينج_ستراتيجي_ريبو_هب_دجف_1_كولور_كونفيرت": "tuya_sharing.strategy_repo.hb_djv1_color.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_هب_دجف_1_كولور_كونفيرت_قيمة": "tuya_sharing.strategy_repo.hb_djv1_color.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_هب_دجف_1_كولور_هسف_2_رجب_ديسيمال_ستاندارد": "tuya_sharing.strategy_repo.hb_djv1_color.hsv2rgbDecimalStandard",
+    "تويا_شارينج_ستراتيجي_ريبو_هب_مدى_ف_1_كونفيرت": "tuya_sharing.strategy_repo.hb_range_v1.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_هب_مدى_ف_1_كونفيرت_قيمة": "tuya_sharing.strategy_repo.hb_range_v1.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_هب_مدى_ف_2_كونفيرت": "tuya_sharing.strategy_repo.hb_range_v2.convert",
+    "تويا_شارينج_ستراتيجي_ريبو_هب_مدى_ف_2_كونفيرت_قيمة": "tuya_sharing.strategy_repo.hb_range_v2.convert_value",
+    "تويا_شارينج_ستراتيجي_ريبو_ينوم_كونفيرت": "tuya_sharing.strategy_repo.enum_.convert",
+    "تويا_شارينج_سينيس_سين_ريبوسيتوري": "tuya_sharing.scenes.SceneRepository",
+    "تويا_شارينج_سينيس_سين_ريبوسيتوري_تريجير_سين": "tuya_sharing.scenes.SceneRepository.trigger_scene",
+    "تويا_شارينج_سينيس_سين_ريبوسيتوري_كويري_سينيس": "tuya_sharing.scenes.SceneRepository.query_scenes",
+    "تويا_شارينج_سينيس_شارينج_سين": "tuya_sharing.scenes.SharingScene",
+    "تويا_شارينج_كوستوم_ستراتيجي_CMDC_ستاتوس_VO": "tuya_sharing.custom_strategy.CMDCStatusVO",
+    "تويا_شارينج_كوستوم_ستراتيجي_CMDC_كود_ينوم": "tuya_sharing.custom_strategy.CMDCCodeEnum",
+    "تويا_شارينج_كوستوم_ستراتيجي_جلب_سكيل_عنصر_فو": "tuya_sharing.custom_strategy.get_skill_item_vo",
+    "تويا_شارينج_كوستوم_ستراتيجي_جلب_سكيل_فو": "tuya_sharing.custom_strategy.get_skill_vo",
+    "تويا_شارينج_كوستوم_ستراتيجي_جلب_كومون_بريغتنيس_قيمة": "tuya_sharing.custom_strategy.get_common_brightness_value",
+    "تويا_شارينج_كوستوم_ستراتيجي_سكيل_عنصر_VO": "tuya_sharing.custom_strategy.SkillItemVO",
+    "تويا_شارينج_كوستوم_ستراتيجي_سكيل_كود_VO": "tuya_sharing.custom_strategy.SkillCodeVO",
+    "تويا_شارينج_كوستوم_ستراتيجي_سكيل_كود_ينوم": "tuya_sharing.custom_strategy.SkillCodeEnum",
+    "تويا_شارينج_كوستوم_ستراتيجي_كوستوم_كونفيرت": "tuya_sharing.custom_strategy.custom_convert",
+    "تويا_شارينج_كوستوم_ستراتيجي_هل_ينتيجير": "tuya_sharing.custom_strategy.is_integer",
+    "تويا_شارينج_كوستوميرابي_شارينج_توكين_ليستينير": "tuya_sharing.customerapi.SharingTokenListener",
+    "تويا_شارينج_كوستوميرابي_شارينج_توكين_ليستينير_حدّث_توكين": "tuya_sharing.customerapi.SharingTokenListener.update_token",
+    "تويا_شارينج_كوستوميرابي_كوستومير_ابي": "tuya_sharing.customerapi.CustomerApi",
+    "تويا_شارينج_كوستوميرابي_كوستومير_ابي_احذف": "tuya_sharing.customerapi.CustomerApi.delete",
+    "تويا_شارينج_كوستوميرابي_كوستومير_ابي_بوت": "tuya_sharing.customerapi.CustomerApi.put",
+    "تويا_شارينج_كوستوميرابي_كوستومير_ابي_بوست": "tuya_sharing.customerapi.CustomerApi.post",
+    "تويا_شارينج_كوستوميرابي_كوستومير_ابي_جلب": "tuya_sharing.customerapi.CustomerApi.get",
+    "تويا_شارينج_كوستوميرابي_كوستومير_ابي_ريفريش_اكسيس_توكين_يف_نيد": "tuya_sharing.customerapi.CustomerApi.refresh_access_token_if_need",
+    "تويا_شارينج_كوستوميرابي_كوستومير_توكين_معلومات": "tuya_sharing.customerapi.CustomerTokenInfo",
+    "تويا_شارينج_ماناجير_شارينج_ديفيك_ليستينير": "tuya_sharing.manager.SharingDeviceListener",
+    "تويا_شارينج_ماناجير_شارينج_ديفيك_ليستينير_أضف_ديفيك": "tuya_sharing.manager.SharingDeviceListener.add_device",
+    "تويا_شارينج_ماناجير_شارينج_ديفيك_ليستينير_احذف_ديفيك": "tuya_sharing.manager.SharingDeviceListener.remove_device",
+    "تويا_شارينج_ماناجير_شارينج_ديفيك_ليستينير_حدّث_ديفيك": "tuya_sharing.manager.SharingDeviceListener.update_device",
+    "تويا_شارينج_ماناجير_ماناجير": "tuya_sharing.manager.Manager",
+    "تويا_شارينج_ماناجير_ماناجير_أضف_ديفيك_ليستينير": "tuya_sharing.manager.Manager.add_device_listener",
+    "تويا_شارينج_ماناجير_ماناجير_احذف_ديفيك_ليستينير": "tuya_sharing.manager.Manager.remove_device_listener",
+    "تويا_شارينج_ماناجير_ماناجير_تريجير_سين": "tuya_sharing.manager.Manager.trigger_scene",
+    "تويا_شارينج_ماناجير_ماناجير_جلب_ديفيك_تدفق_الوكات": "tuya_sharing.manager.Manager.get_device_stream_allocate",
+    "تويا_شارينج_ماناجير_ماناجير_حدّث_ديفيك_ذاكرة_مؤقتة": "tuya_sharing.manager.Manager.update_device_cache",
+    "تويا_شارينج_ماناجير_ماناجير_ريبورت_فيرسيون": "tuya_sharing.manager.Manager.report_version",
+    "تويا_شارينج_ماناجير_ماناجير_ريفريش_مق": "tuya_sharing.manager.Manager.refresh_mq",
+    "تويا_شارينج_ماناجير_ماناجير_سيند_كوماندس": "tuya_sharing.manager.Manager.send_commands",
+    "تويا_شارينج_ماناجير_ماناجير_عند_ميساج": "tuya_sharing.manager.Manager.on_message",
+    "تويا_شارينج_ماناجير_ماناجير_كويري_روم_حسب_ديفيك": "tuya_sharing.manager.Manager.query_room_by_device",
+    "تويا_شارينج_ماناجير_ماناجير_كويري_سينيس": "tuya_sharing.manager.Manager.query_scenes",
+    "تويا_شارينج_ماناجير_ماناجير_ونلود": "tuya_sharing.manager.Manager.unload",
+    "تويا_شارينج_مق_شارينج_MQ": "tuya_sharing.mq.SharingMQ",
+    "تويا_شارينج_مق_شارينج_MQ_أضف_ميساج_ليستينير": "tuya_sharing.mq.SharingMQ.add_message_listener",
+    "تويا_شارينج_مق_شارينج_MQ_إعداد": "tuya_sharing.mq.SharingMQConfig",
+    "تويا_شارينج_مق_شارينج_MQ_إيقاف": "tuya_sharing.mq.SharingMQ.stop",
+    "تويا_شارينج_مق_شارينج_MQ_احذف_ميساج_ليستينير": "tuya_sharing.mq.SharingMQ.remove_message_listener",
+    "تويا_شارينج_مق_شارينج_MQ_بدء": "tuya_sharing.mq.SharingMQ.start",
+    "تويا_شارينج_مق_شارينج_MQ_سوبسكريب_توبيك": "tuya_sharing.mq.SharingMQ.subscribe_topic",
+    "تويا_شارينج_مق_شارينج_MQ_سوبسكريب_ديفيك": "tuya_sharing.mq.SharingMQ.subscribe_device",
+    "تويا_شارينج_مق_شارينج_MQ_شغّل": "tuya_sharing.mq.SharingMQ.run",
+    "تويا_شارينج_مق_شارينج_MQ_ون_سوبسكريب_ديفيك": "tuya_sharing.mq.SharingMQ.un_subscribe_device",
+    "تويا_شارينج_هوم_سمارت_ليف_روم": "tuya_sharing.home.SmartLifeRoom",
+    "تويا_شارينج_هوم_سمارت_ليف_هوم": "tuya_sharing.home.SmartLifeHome",
+    "تويا_شارينج_هوم_هوم_ريبوسيتوري": "tuya_sharing.home.HomeRepository",
+    "تويا_شارينج_هوم_هوم_ريبوسيتوري_كويري_روم_حسب_ديفيك": "tuya_sharing.home.HomeRepository.query_room_by_device",
+    "تويا_شارينج_هوم_هوم_ريبوسيتوري_كويري_هوميس": "tuya_sharing.home.HomeRepository.query_homes",
+    "تويا_شارينج_وسير_لوجين_كونترول": "tuya_sharing.user.LoginControl",
+    "تويا_شارينج_وسير_لوجين_كونترول_قر_كود": "tuya_sharing.user.LoginControl.qr_code",
+    "تويا_شارينج_وسير_لوجين_كونترول_لوجين_نتيجة": "tuya_sharing.user.LoginControl.login_result",
+    "تويا_شارينج_وسير_وسير_ريبوسيتوري": "tuya_sharing.user.UserRepository",
+    "تويا_شارينج_وسير_وسير_ريبوسيتوري_وسير_فيرسيون_ريبورت": "tuya_sharing.user.UserRepository.user_version_report",
+    "تويا_شارينج_وسير_وسير_ريبوسيتوري_ونلود": "tuya_sharing.user.UserRepository.unload",
+    "تويا_شارينج_يكسيبتيونس_ابي_ريكويست_استثناء": "tuya_sharing.exceptions.ApiRequestException",
+    "تويا_شارينج_يكسيبتيونس_تويا_SDK_استثناء": "tuya_sharing.exceptions.TuyaSDKException",
+}
+
+TUYA_DEVICE_SHARING_SDK_CONSTS = {
+    "تويا_شارينج_فيرسيون": "tuya_sharing.VERSION",
+    "تويا_شارينج_فيرسيون_فيرسيون": "tuya_sharing.version.VERSION",
+    "تويا_شارينج_كوستوميرابي_افتراضي_مهلة": "tuya_sharing.customerapi.DEFAULT_TIMEOUT",
+    "تويا_شارينج_كونست_افتراضي_مهلة": "tuya_sharing.const.DEFAULT_TIMEOUT",
+    "تويا_شارينج_ماناجير_بروتوكول_OTHER": "tuya_sharing.manager.PROTOCOL_OTHER",
+    "تويا_شارينج_ماناجير_بروتوكول_ديفيك_ريبورت": "tuya_sharing.manager.PROTOCOL_DEVICE_REPORT",
+    "تويا_شارينج_ماناجير_بيزكود_BIND_USER": "tuya_sharing.manager.BIZCODE_BIND_USER",
+    "تويا_شارينج_ماناجير_بيزكود_NAME_حدّث": "tuya_sharing.manager.BIZCODE_NAME_UPDATE",
+    "تويا_شارينج_ماناجير_بيزكود_احذف": "tuya_sharing.manager.BIZCODE_DELETE",
+    "تويا_شارينج_ماناجير_بيزكود_دبنام_حدّث": "tuya_sharing.manager.BIZCODE_DPNAME_UPDATE",
+    "تويا_شارينج_ماناجير_بيزكود_وفلين": "tuya_sharing.manager.BIZCODE_OFFLINE",
+    "تويا_شارينج_ماناجير_بيزكود_ونلين": "tuya_sharing.manager.BIZCODE_ONLINE",
+    "تويا_شارينج_مق_كونيكت_فيليد_NOT_اوثوريسيد": "tuya_sharing.mq.CONNECT_FAILED_NOT_AUTHORISED",
+    "تويا_شارينج_وسير_URL_PATH": "tuya_sharing.user.URL_PATH",
+    "تويا_شارينج_وسير_افتراضي_مهلة": "tuya_sharing.user.DEFAULT_TIMEOUT",
+}
+
+IMPORT_MODULES = ['tuya_sharing', 'tuya_sharing.const', 'tuya_sharing.custom_strategy', 'tuya_sharing.customerapi', 'tuya_sharing.device', 'tuya_sharing.exceptions', 'tuya_sharing.home', 'tuya_sharing.manager', 'tuya_sharing.mq', 'tuya_sharing.scenes', 'tuya_sharing.strategy', 'tuya_sharing.strategy_repo.cz_timer1_alg', 'tuya_sharing.strategy_repo.cz_timer2_alg', 'tuya_sharing.strategy_repo.db_v1_alarm', 'tuya_sharing.strategy_repo.db_v1_daily', 'tuya_sharing.strategy_repo.db_v1_data', 'tuya_sharing.strategy_repo.db_v1_frozen', 'tuya_sharing.strategy_repo.db_v1_month', 'tuya_sharing.strategy_repo.db_v1_params', 'tuya_sharing.strategy_repo.db_v1_tariff', 'tuya_sharing.strategy_repo.default', 'tuya_sharing.strategy_repo.dj_v1_hsv_alg', 'tuya_sharing.strategy_repo.dj_v1_scene_alg', 'tuya_sharing.strategy_repo.dj_v2_color_alg', 'tuya_sharing.strategy_repo.dj_v2_contr_alg', 'tuya_sharing.strategy_repo.dj_v2_music_alg', 'tuya_sharing.strategy_repo.dj_v2_scene_alg', 'tuya_sharing.strategy_repo.enum_', 'tuya_sharing.strategy_repo.hb_djv1_color', 'tuya_sharing.strategy_repo.hb_jsq_lightv1', 'tuya_sharing.strategy_repo.hb_range_v1', 'tuya_sharing.strategy_repo.hb_range_v2', 'tuya_sharing.strategy_repo.ms_dp_syn_alg', 'tuya_sharing.strategy_repo.sd_clean_record', 'tuya_sharing.strategy_repo.voice_atm_color', 'tuya_sharing.user', 'tuya_sharing.version']
+IMPORT_CHECK = r"(?<![\w.])(?:tuya_sharing)\."
+IMPORT_STATEMENT = "import " + ", ".join(IMPORT_MODULES)
+
+TUYA_DEVICE_SHARING_SDK_HELP = [
+    "# tuya_device_sharing_sdk - مكتبة tuya_sharing للغة APL",
+]
+
+_TUYA_DEVICE_SHARING_SDK_TOKEN = re.compile(
+    r"(?P<dot>\.)?"
+    r"(?P<word>(?!\d)[\w\u064B-\u065F\u0670]+)"
+    r"(?P<open>\s*\()?"
+)
+
+USER_NAMES = set()
+
+
+def _tuya_device_sharing_sdk_replace(match):
+    dot = match.group("dot")
+    word = match.group("word")
+    open_paren = match.group("open")
+    if word in USER_NAMES:
+        return match.group(0)
+    if dot:
+        return match.group(0)
+    if word in TUYA_DEVICE_SHARING_SDK_CONSTS:
+        return TUYA_DEVICE_SHARING_SDK_CONSTS[word]
+    if word in TUYA_DEVICE_SHARING_SDK_FUNCS:
+        return TUYA_DEVICE_SHARING_SDK_FUNCS[word] + (open_paren or "")
+    return match.group(0)
+
+
+def TUYA_DEVICE_SHARING_SDK_SUBSTITUTE(text):
+    """يترجم كلمات المكتبة في نص واحد ويُرجع المترجم."""
+    if not text:
+        return text
+    return _TUYA_DEVICE_SHARING_SDK_TOKEN.sub(_tuya_device_sharing_sdk_replace, text)
